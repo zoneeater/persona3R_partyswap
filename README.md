@@ -4,6 +4,8 @@
 
 A mod for the PC (Steam) version of Persona 3 Reload. Swap party members in the middle of a battle, and change your party on any floor of Tartarus, much like in Persona 5 Royal.
 
+**Also on [Nexus Mods](https://www.nexusmods.com/persona3reload/mods/136).**
+
 ## What it does
 
 **In battle: Tactics, then CHANGE**
@@ -62,7 +64,7 @@ If the mod can't run on your version, it says so in its log and the game plays a
 ## Install
 
 1. **Back up your save files.**
-2. Download [`p3rpc.partyswap.zip`](download/p3rpc.partyswap.zip).
+2. Download [`p3rpc.partyswap.zip`](download/p3rpc.partyswap.zip) from here, or get it from [Nexus Mods](https://www.nexusmods.com/persona3reload/mods/136?tab=files).
 3. Unzip it into the `Mods` folder inside your Reloaded-II folder. You should end up with `Mods/p3rpc.partyswap/ModConfig.json`.
 4. Open Reloaded-II, pick Persona 3 Reload, and tick **Party Swap** and **Reloaded.Hooks**.
 5. Start the game from Reloaded-II.
