@@ -1,12 +1,16 @@
+![Party Swap for Persona 3 Reload](docs/banner.png)
+
 # Persona 3 Reload Party Swap
 
 A mod for the PC (Steam) version of Persona 3 Reload. Swap party members in the middle of a battle, and change your party on any floor of Tartarus, much like in Persona 5 Royal.
 
-![The CHANGE screen](docs/change.png)
-
 ## What it does
 
 **In battle: Tactics, then CHANGE**
+
+![CHANGE in the Tactics menu](docs/tactics.png)
+
+![Picking who steps in](docs/change.png)
 
 - On the main character's turn, swap out anyone else in the party.
 - On a party member's own turn, they can swap themselves out.
@@ -17,6 +21,8 @@ A mod for the PC (Steam) version of Persona 3 Reload. Swap party members in the 
 
 **In Tartarus: pause menu, Stats, Party**
 
+![The Party button on a Tartarus floor](docs/party.png)
+
 - The game only switches its Party button on at the entrance. This mod switches it on for every floor.
 - Take someone out before you add someone. The game lets you pick a fifth person, but not leave the screen with one.
 - It stays off while someone is out scouting or the party is split up, and the game's own story limits still apply.
@@ -24,6 +30,8 @@ A mod for the PC (Steam) version of Persona 3 Reload. Swap party members in the 
 ## Settings
 
 Press left or right on the CHANGE screen, or use **Configure Mod** in Reloaded-II.
+
+![The settings page](docs/settings.png)
 
 | Setting | On (default) | Off |
 | --- | --- | --- |
