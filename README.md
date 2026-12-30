@@ -39,7 +39,17 @@ Press left or right on the CHANGE screen, or use **Configure Mod** in Reloaded-I
 - [Reloaded-II](https://github.com/Reloaded-Project/Reloaded-II), the mod loader
 - The mod **Reloaded II Shared Lib: Reloaded.Hooks** (`reloaded.sharedlib.hooks`), which Reloaded-II can download for you
 
-It was made and tested on the Steam build of 2 April 2026. On any other version it switches itself off and the game plays as normal, so a game update will need a new version of the mod. Episode Aigis has not been tested.
+### Which versions of the game?
+
+| Version | Works? |
+| --- | --- |
+| Steam, build of 2 April 2026 | Yes, tested |
+| Later Steam updates | Should work. The mod looks for the game's functions by their code, and stays off if it can't find them all or the game's data has moved |
+| Deluxe editions and extra costumes | Should work, not tested |
+| Episode Aigis | Not tested |
+| Xbox and Game Pass | Unknown |
+
+If the mod can't run on your version, it says so in its log and the game plays as normal.
 
 ## Install
 
@@ -76,7 +86,12 @@ cd src/p3rpc.partyswap
 dotnet build -c Release -p:ReloadedRefs=C:\Reloaded-II\Mods\reloaded.sharedlib.hooks\x64
 ```
 
-The game addresses the mod uses are in `Engine.cs`.
+The addresses the mod uses in the game are in `Engine.cs`. On any other build, `Signatures.cs` finds them again using the code patterns in `signatures.txt`.
+
+## Changes
+
+- **1.1.0:** Can find its way after a game update instead of only working on one version.
+- **1.0.0:** First version.
 
 ## Licence and credits
 

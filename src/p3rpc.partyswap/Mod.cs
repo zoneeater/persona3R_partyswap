@@ -41,9 +41,21 @@ public unsafe class Mod : IMod
     private void Install(IModLoader loader, IModConfigV1 config, string folder)
     {
         using var process = Process.GetCurrentProcess(); byte* exe = (byte*)process.MainModule!.BaseAddress;
-        uint stamp = Engine.Stamp(exe); var shared = new List<uint>(); var wrong = stamp == Engine.KnownStamp ? Engine.Wrong(exe, shared) : new List<uint>();
-        Log($"Party Swap {config.ModVersion}. Game build 0x{stamp:X8}, wrong functions: {wrong.Count}{string.Concat(wrong.Select(w => $" {w:X}"))}{(shared.Count > 0 ? $"; also used by another mod: {string.Join(" ", shared.Select(w => $"{w:X}"))}" : "")}");
-        if (stamp != Engine.KnownStamp || wrong.Count > 0) { foreach (uint w in wrong) Log($"  {w:X}: {Convert.ToHexString(new ReadOnlySpan<byte>(exe + w, 16))}"); Log("Not the game version this was made for; nothing was changed."); return; }
+        uint stamp = Engine.Stamp(exe); bool known = stamp == Engine.KnownStamp; var shared = new List<uint>();
+        Log($"Party Swap {config.ModVersion}. Game build 0x{stamp:X8}{(known ? "" : $" (made for 0x{Engine.KnownStamp:X8})")}.");
+        if (known)
+        {
+            var wrong = Engine.Wrong(exe, shared);
+            if (shared.Count > 0) Log($"Also used by another mod: {string.Join(" ", shared.Select(w => $"{w:X}"))}");
+            foreach (uint w in wrong) Log($"  {w:X}: {Convert.ToHexString(new ReadOnlySpan<byte>(exe + w, 16))}");
+            if (wrong.Count > 0) { Log("Some functions are not where they should be; nothing was changed and the game plays as normal."); return; }
+        }
+        else
+        {
+            var watch = Stopwatch.StartNew(); string? trouble = Signatures.Locate(exe);
+            Log($"Another version of the game. Looked everything up by its code in {watch.ElapsedMilliseconds} ms: {(trouble == null ? "all found." : "not usable: " + trouble)}");
+            if (trouble != null) { Log("The mod needs an update for this version; nothing was changed and the game plays as normal."); return; }
+        }
         IReloadedHooks? hooks = null; loader.GetController<IReloadedHooks>()?.TryGetTarget(out hooks);
         if (hooks == null) { Log("Reloaded.Hooks is missing; nothing was changed."); return; }
         var settings = Config.Load(Path.Combine(loader.GetModConfigDirectory(config.ModId), Configurator.FileName)); Log("Settings: " + settings);

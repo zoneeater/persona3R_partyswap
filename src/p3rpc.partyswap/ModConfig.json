@@ -2,7 +2,7 @@
   "ModId": "p3rpc.partyswap",
   "ModName": "Party Swap",
   "ModAuthor": "zoneeater",
-  "ModVersion": "1.0.0",
+  "ModVersion": "1.1.0",
   "ModDescription": "Swap party members in the middle of a battle (Tactics, then CHANGE), and change your party on any Tartarus floor (pause menu, Stats, Party).",
   "ModDll": "p3rpc.partyswap.dll",
   "ModIcon": "Preview.png",
