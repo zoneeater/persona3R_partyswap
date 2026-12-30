@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0</Version>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/p3rpc.partyswap</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ReloadedRefs)/Reloaded.Mod.Interfaces.dll" Private="false" />
+    <Reference Include="$(ReloadedRefs)/Reloaded.Hooks.Definitions.dll" Private="false" />
+    <Reference Include="$(ReloadedRefs)/Reloaded.Hooks.ReloadedII.Interfaces.dll" Private="false" />
+    <EmbeddedResource Include="letters.txt" LogicalName="letters.txt" />
+    <None Include="FONT-LICENSE.txt" CopyToOutputDirectory="Always" />
+    <None Update="ModConfig.json" CopyToOutputDirectory="Always" />
+    <None Update="Preview.png" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>
